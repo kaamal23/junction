@@ -34,86 +34,154 @@
 </script>
 
 <section>
-  <div class="row">
-    <h2>Backends</h2>
-    <button onclick={scan} disabled={scanning}>{scanning ? 'Scanning...' : 'Scan LAN'}</button>
+  <div class="header-row">
+    <h2>Settings</h2>
+    <button onclick={scan} disabled={scanning}>{scanning ? 'Scanning...' : 'Scan Network'}</button>
   </div>
 
-  <ul>
-    {#each app.backends as b (b.id)}
-      <li>
-        <strong>{b.label}</strong>
-        <code>{b.kind}</code>
-        <span>{b.baseUrl}</span>
-      </li>
-    {:else}
-      <li class="muted">Nothing connected yet.</li>
-    {/each}
-  </ul>
+  <div class="card">
+    <h3>Connected Backends</h3>
+    <ul>
+      {#each app.backends as b (b.id)}
+        <li>
+          <div class="backend-info">
+            <strong>{b.label}</strong>
+            <code>{b.kind}</code>
+            <span>{b.baseUrl}</span>
+          </div>
+        </li>
+      {:else}
+        <li class="muted">No backends connected. Use Scan Network or add manually below.</li>
+      {/each}
+    </ul>
+  </div>
 
-  <form onsubmit={add}>
-    <select bind:value={kind}>
-      {#each kinds as k (k)}<option value={k}>{k}</option>{/each}
-    </select>
-    <input bind:value={baseUrl} placeholder="http://localhost:11434" />
-    <input bind:value={label} placeholder="Label (optional)" />
-    <input bind:value={apiKey} type="password" placeholder="API key (cloud only)" />
-    <button type="submit">Add</button>
-  </form>
+  <div class="card">
+    <h3>Add Backend</h3>
+    <form onsubmit={add}>
+      <div class="form-group">
+        <label for="kind">Backend Type</label>
+        <select id="kind" bind:value={kind}>
+          {#each kinds as k (k)}<option value={k}>{k}</option>{/each}
+        </select>
+      </div>
+      <div class="form-group full-width">
+        <label for="baseUrl">Base URL</label>
+        <input id="baseUrl" bind:value={baseUrl} placeholder="http://localhost:11434" />
+      </div>
+      <div class="form-group">
+        <label for="label">Label (optional)</label>
+        <input id="label" bind:value={label} placeholder="My Ollama" />
+      </div>
+      <div class="form-group">
+        <label for="apiKey">API Key (cloud only)</label>
+        <input id="apiKey" bind:value={apiKey} type="password" placeholder="sk-..." />
+      </div>
+      <button type="submit" class="primary full-width">Add Backend</button>
+    </form>
+  </div>
 
-  <p class="muted">
-    Keys are held in the OS keychain on desktop and mobile. Nothing is sent anywhere except the
-    endpoint you typed.
+  <p class="muted note">
+    API keys are stored securely in your OS keychain. Keys are only sent to the endpoint you specify.
   </p>
 </section>
 
 <style>
   section {
-    padding: 16px;
+    padding: 20px;
     max-width: 720px;
+    margin: 0 auto;
     display: grid;
-    gap: 14px;
+    gap: 20px;
   }
-  .row {
+  .header-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
   h2 {
     margin: 0;
-    font-size: 16px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  h3 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
   }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 8px;
+    gap: 10px;
   }
   li {
     display: flex;
-    gap: 10px;
-    align-items: baseline;
+    align-items: center;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    background: var(--bg-subtle);
   }
-  code {
+  .backend-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .backend-info strong {
+    font-size: 14px;
+    color: var(--text);
+  }
+  .backend-info code {
     color: var(--accent);
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, 'SF Mono', monospace;
+  }
+  .backend-info span {
+    color: var(--text-muted);
     font-size: 12px;
   }
-  li span {
-    color: var(--muted);
-    font-size: 12px;
-    margin-left: auto;
+  li.muted {
+    color: var(--text-muted);
+    font-size: 13px;
+    justify-content: center;
+    padding: 20px;
   }
   form {
     display: grid;
-    gap: 8px;
-    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    grid-template-columns: 1fr 1fr;
   }
-  .muted {
-    color: var(--muted);
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group.full-width {
+    grid-column: 1 / -1;
+  }
+  label {
     font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .full-width {
+    grid-column: 1 / -1;
+  }
+  .muted.note {
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: center;
+    margin: 0;
   }
 </style>

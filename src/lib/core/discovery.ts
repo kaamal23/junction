@@ -56,7 +56,7 @@ export const PROBES: Probe[] = [
 ];
 
 export async function scan(host = 'http://localhost', timeoutMs = 1200): Promise<BackendConfig[]> {
-  const found = await Promise.all(
+  const found: Array<BackendConfig | null> = await Promise.all(
     PROBES.map(async (p) => {
       const baseUrl = `${host}:${p.port}`;
       try {
@@ -69,7 +69,7 @@ export async function scan(host = 'http://localhost', timeoutMs = 1200): Promise
           kind: p.kind,
           baseUrl,
           enabled: true
-        } satisfies BackendConfig;
+        };
       } catch {
         return null;
       }

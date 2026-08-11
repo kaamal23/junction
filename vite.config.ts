@@ -24,5 +24,8 @@ export default defineConfig({
       }
     }
   },
-  test: { environment: 'node', include: ['src/tests/**/*.test.ts'] }
+  test: { environment: 'node', include: ['src/tests/**/*.test.ts'] },
+  css: {
+    devSourcemap: true
+  }
 });

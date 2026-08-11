@@ -13,15 +13,21 @@
 
 <div class="shell">
   <header>
-    <strong>Junction</strong>
+    <div class="brand">
+      <span class="logo">◈</span>
+      <strong>Junction</strong>
+    </div>
     <nav>
       <button class:active={tab === 'chat'} onclick={() => (tab = 'chat')}>Chat</button>
-      <button class:active={tab === 'backends'} onclick={() => (tab = 'backends')}>Backends</button>
+      <button class:active={tab === 'backends'} onclick={() => (tab = 'backends')}>Settings</button>
     </nav>
   </header>
 
   {#if app.error}
-    <div class="error">{app.error}</div>
+    <div class="error">
+      <span class="error-icon">⚠</span>
+      <span>{app.error}</span>
+    </div>
   {/if}
 
   <main>
@@ -38,31 +44,69 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    background: var(--bg-subtle);
   }
   header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 10px 14px;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .logo {
+    font-size: 18px;
+    color: var(--accent);
   }
   nav {
     display: flex;
     gap: 6px;
   }
+  nav button {
+    font-size: 13px;
+    padding: 6px 12px;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--text-secondary);
+  }
+  nav button:hover:not(:disabled) {
+    background: var(--bg-subtle);
+    border-color: var(--line);
+    color: var(--text);
+  }
   nav button.active {
-    border-color: var(--accent);
-    color: var(--accent);
+    background: var(--bg);
+    border-color: var(--line-strong);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
   }
   main {
     flex: 1;
     min-height: 0;
+    background: var(--bg);
   }
   .error {
-    background: #3a1d1d;
-    border-bottom: 1px solid #6b2b2b;
-    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fef2f2;
+    border-bottom: 1px solid #fecaca;
+    padding: 10px 16px;
     font-size: 13px;
+    color: var(--error);
+  }
+  .error-icon {
+    font-size: 14px;
   }
 </style>

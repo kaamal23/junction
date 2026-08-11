@@ -27,10 +27,10 @@
     {#each app.messages as message (message.id)}
       <MessageView {message} />
     {:else}
-      <p class="empty">
-        No backend? Head to <strong>Backends</strong> and hit Scan. Junction talks to whatever you
-        already run.
-      </p>
+      <div class="empty">
+        <p>Welcome to Junction</p>
+        <span>A unified AI client for text and image generation</span>
+      </div>
     {/each}
 
     {#if app.progress !== null}
@@ -42,7 +42,7 @@
     <textarea
       bind:value={draft}
       rows="2"
-      placeholder="Message, or /image a rainy neon alley"
+      placeholder="Type a message..."
       onkeydown={(e) => {
         if (e.key === 'Enter' && !e.shiftKey) {
           e.preventDefault();
@@ -53,7 +53,7 @@
     {#if app.streaming}
       <button type="button" onclick={() => app.stop()}>Stop</button>
     {:else}
-      <button type="submit" disabled={!draft.trim()}>Send</button>
+      <button type="submit" class="primary" disabled={!draft.trim()}>Send</button>
     {/if}
   </form>
 </div>
@@ -67,22 +67,39 @@
   .messages {
     flex: 1;
     overflow-y: auto;
-    padding: 16px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
+    background: var(--bg-subtle);
   }
   .empty {
-    color: var(--muted);
-    max-width: 46ch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    max-width: 400px;
     margin: auto;
     text-align: center;
+    gap: 8px;
+  }
+  .empty p {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+  }
+  .empty span {
+    font-size: 14px;
   }
   .progress {
     height: 3px;
     background: var(--line);
     border-radius: 2px;
     overflow: hidden;
+    max-width: 400px;
+    margin: 0 auto;
   }
   .progress div {
     height: 100%;
@@ -91,11 +108,16 @@
   }
   form {
     display: flex;
-    gap: 8px;
-    padding: 12px;
+    gap: 10px;
+    padding: 16px;
+    background: var(--bg);
     border-top: 1px solid var(--line);
   }
   textarea {
     resize: none;
+    flex: 1;
+  }
+  form button {
+    min-width: 70px;
   }
 </style>

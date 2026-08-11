@@ -5,42 +5,68 @@
 </script>
 
 <article class:user={message.role === 'user'}>
-  <span class="role">{message.role}</span>
+  <header>
+    <span class="role">{message.role}</span>
+    {#if message.model}
+      <span class="model">{message.model}</span>
+    {/if}
+  </header>
   {#each message.content as part, i (i)}
     {#if part.type === 'text'}
       <p>{part.text}</p>
-    {:else}
-      <img src={part.uri} alt="generated" loading="lazy" />
+    {:else if part.type === 'image'}
+      <figure>
+        <img src={part.uri} alt="generated" loading="lazy" />
+      </figure>
     {/if}
   {/each}
 </article>
 
 <style>
   article {
-    background: var(--panel);
+    background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 14px;
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
     max-width: 72ch;
+    box-shadow: var(--shadow-sm);
   }
   article.user {
     align-self: flex-end;
-    border-color: #2c3a52;
+    border-color: var(--accent);
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
   }
   .role {
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: 11px;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
+  }
+  .model {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
   }
   p {
-    margin: 6px 0 0;
+    margin: 0;
     white-space: pre-wrap;
+    line-height: 1.6;
+  }
+  figure {
+    margin: 10px 0 0;
+    padding: 0;
   }
   img {
-    margin-top: 8px;
     max-width: 100%;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     display: block;
+    border: 1px solid var(--line);
   }
 </style>

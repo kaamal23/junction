@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimum permissions Junction needs. Nothing speculative.",
+  "windows": ["main"],
+  "permissions": ["core:default", "sql:default", "sql:allow-execute", "http:default"]
+}

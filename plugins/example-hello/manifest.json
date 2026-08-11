@@ -1,0 +1,14 @@
+{
+  "id": "dev.junction.hello",
+  "name": "Hello",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "entry": "index.js",
+  "description": "Reference plugin. Adds /hello and demonstrates the permission model.",
+  "author": "Junction contributors",
+  "license": "Apache-2.0",
+  "permissions": ["ui:command", "storage:local"],
+  "contributes": {
+    "commands": [{ "name": "hello", "title": "Say hello" }]
+  }
+}
